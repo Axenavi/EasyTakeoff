@@ -15,8 +15,9 @@ Using a rocket on a block still places it as normal. Nothing happens if the elyt
 
 ## Install
 
-1. Copy `EasyTakeoff-1.0.0.jar` into your server's `plugins` folder.
-2. Restart the server.
+1. Download `EasyTakeoff-1.0.0.jar` from the [latest release](https://github.com/Axenavi/EasyTakeoff/releases/latest).
+2. Copy it into your server's `plugins` folder.
+3. Restart the server.
 
 To build it yourself, run `mvn package`. The jar is created in `target`.
 
