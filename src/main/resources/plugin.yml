@@ -1,0 +1,11 @@
+name: EasyTakeoff
+version: 1.0.0
+main: com.axena.easytakeoff.EasyTakeoff
+api-version: '1.21.4'
+author: Axey
+description: Launch an elytra flight from the ground with a firework rocket
+website: https://github.com/Axenavi/EasyTakeoff
+permissions:
+  easytakeoff.use:
+    description: Take off from the ground with a firework rocket
+    default: true

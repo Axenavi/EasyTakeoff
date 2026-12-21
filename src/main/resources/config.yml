@@ -1,0 +1,11 @@
+# How hard the player is pushed off the ground.
+launch-power: 0.8
+
+# If true, players must sneak while using the rocket.
+require-sneaking: false
+
+# Whether taking off uses up the rocket. Never used up in creative mode.
+use-rocket: true
+
+# Worlds where this is turned off.
+disabled-worlds: []
