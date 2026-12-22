@@ -38,6 +38,11 @@ public class EasyTakeoff extends JavaPlugin implements Listener {
     @Override
     public void onEnable() {
         saveDefaultConfig();
+        if (getConfig().getBoolean("check-for-updates", true)) {
+            UpdateCheck updates = new UpdateCheck(this, "Axenavi/EasyTakeoff", "easytakeoff.update");
+            Bukkit.getPluginManager().registerEvents(updates, this);
+            updates.start();
+        }
         launchPower = Math.clamp(getConfig().getDouble("launch-power", 0.8), 0.3, 3.0);
         requireSneaking = getConfig().getBoolean("require-sneaking", false);
         useRocket = getConfig().getBoolean("use-rocket", true);

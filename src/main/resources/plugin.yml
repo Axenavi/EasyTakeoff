@@ -1,5 +1,5 @@
 name: EasyTakeoff
-version: 1.0.0
+version: '${project.version}'
 main: com.axena.easytakeoff.EasyTakeoff
 api-version: '1.21.4'
 author: Axey
@@ -9,3 +9,6 @@ permissions:
   easytakeoff.use:
     description: Take off from the ground with a firework rocket
     default: true
+  easytakeoff.update:
+    description: Be told about new versions
+    default: op
