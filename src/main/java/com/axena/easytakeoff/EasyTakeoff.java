@@ -1,5 +1,6 @@
 package com.axena.easytakeoff;
 
+import org.bstats.bukkit.Metrics;
 import org.bukkit.Bukkit;
 import org.bukkit.GameMode;
 import org.bukkit.Location;
@@ -24,6 +25,8 @@ import java.util.UUID;
 
 public class EasyTakeoff extends JavaPlugin implements Listener {
 
+    private static final int BSTATS_ID = 36210;
+
     /** How long to wait for the player to leave the ground before giving up. */
     private static final int MAX_WAIT_TICKS = 10;
     private static final int HEADROOM_BLOCKS = 4;
@@ -38,6 +41,7 @@ public class EasyTakeoff extends JavaPlugin implements Listener {
     @Override
     public void onEnable() {
         saveDefaultConfig();
+        new Metrics(this, BSTATS_ID);
         if (getConfig().getBoolean("check-for-updates", true)) {
             UpdateCheck updates = new UpdateCheck(this, "Axenavi/EasyTakeoff", "easytakeoff.update");
             Bukkit.getPluginManager().registerEvents(updates, this);
