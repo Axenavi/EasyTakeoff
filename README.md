@@ -27,7 +27,7 @@ To build and test it yourself, run `mvn package`. The jar is created in `target`
 
 ## Configuration
 
-Edit `plugins/EasyTakeoff/config.yml`, then restart the server:
+Edit `plugins/EasyTakeoff/config.yml`, then run `/easytakeoff reload`:
 
 | Setting | Default | What it does |
 | --- | --- | --- |
@@ -40,6 +40,12 @@ Edit `plugins/EasyTakeoff/config.yml`, then restart the server:
 ## Permission
 
 `easytakeoff.use` lets a player take off from the ground. Everyone has it by default.
+
+## Command
+
+| Command | Permission | Default | What it does |
+| --- | --- | --- | --- |
+| `/easytakeoff reload` | `easytakeoff.reload` | Operators | Applies changes to `config.yml` without a restart. If the file has a mistake, the old settings stay. |
 
 ## Update notices
 

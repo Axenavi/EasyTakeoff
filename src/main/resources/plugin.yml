@@ -5,10 +5,18 @@ api-version: '1.21.4'
 author: Axey
 description: Launch an elytra flight from the ground with a firework rocket
 website: https://github.com/Axenavi/EasyTakeoff
+commands:
+  easytakeoff:
+    description: Reload the config
+    usage: /easytakeoff reload
+    permission: easytakeoff.reload
 permissions:
   easytakeoff.use:
     description: Take off from the ground with a firework rocket
     default: true
+  easytakeoff.reload:
+    description: Reload the config
+    default: op
   easytakeoff.update:
     description: Be told about new versions
     default: op

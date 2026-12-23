@@ -33,6 +33,7 @@ public class EasyTakeoff extends JavaPlugin implements Listener {
 
     private final Set<UUID> launching = new HashSet<>();
 
+    private UpdateCheck updates;
     private double launchPower;
     private boolean requireSneaking;
     private boolean useRocket;
@@ -42,16 +43,19 @@ public class EasyTakeoff extends JavaPlugin implements Listener {
     public void onEnable() {
         saveDefaultConfig();
         new Metrics(this, BSTATS_ID);
-        if (getConfig().getBoolean("check-for-updates", true)) {
-            UpdateCheck updates = new UpdateCheck(this, "Axenavi/EasyTakeoff", "easytakeoff.update");
-            Bukkit.getPluginManager().registerEvents(updates, this);
-            updates.start();
-        }
+        updates = new UpdateCheck(this, "Axenavi/EasyTakeoff", "easytakeoff.update");
+        Bukkit.getPluginManager().registerEvents(updates, this);
+        loadSettings();
+        getCommand("easytakeoff").setExecutor(new ReloadCommand(this, this::loadSettings));
+        Bukkit.getPluginManager().registerEvents(this, this);
+    }
+
+    private void loadSettings() {
         launchPower = Math.clamp(getConfig().getDouble("launch-power", 0.8), 0.3, 3.0);
         requireSneaking = getConfig().getBoolean("require-sneaking", false);
         useRocket = getConfig().getBoolean("use-rocket", true);
         disabledWorlds = new HashSet<>(getConfig().getStringList("disabled-worlds"));
-        Bukkit.getPluginManager().registerEvents(this, this);
+        updates.setEnabled(getConfig().getBoolean("check-for-updates", true));
     }
 
     /** Clicking a block still places the rocket as normal, so only clicks in the air count. */

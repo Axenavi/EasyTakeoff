@@ -19,7 +19,9 @@ import org.mockbukkit.mockbukkit.entity.PlayerMock;
 import org.mockbukkit.mockbukkit.world.WorldMock;
 
 import java.io.ByteArrayInputStream;
+import java.io.IOException;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
 import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -170,5 +172,23 @@ class EasyTakeoffTest {
         player.addAttachment(MockBukkit.createMockPlugin(), "easytakeoff.use", false);
         useRocket();
         assertFalse(player.isGliding());
+    }
+
+    private void reload(String config) throws IOException {
+        var folder = server.getPluginManager().getPlugin("EasyTakeoff").getDataFolder().toPath();
+        Files.createDirectories(folder);
+        Files.writeString(folder.resolve("config.yml"), "check-for-updates: false\n" + config);
+        server.dispatchCommand(server.getConsoleSender(), "easytakeoff reload");
+    }
+
+    @Test
+    void reloadAppliesNewSettings() throws IOException {
+        enable("disabled-worlds: [world]");
+        useRocket();
+        assertFalse(player.isGliding());
+        reload("use-rocket: false");
+        useRocket();
+        assertTrue(player.isGliding());
+        assertEquals(5, rockets());
     }
 }
